@@ -25,13 +25,7 @@ from PyQt6.QtWidgets import (
 )
 from PyQt6.QtCore import Qt
 
-sys.path.append(os.path.join(os.path.dirname(__file__), 'src'))
 
-try:
-    from MTUOC_misc import get_IP_info
-except ImportError:
-    def get_IP_info():
-        return "127.0.0.1"
 
 # IMPORTS FOR YAML
 import yaml
@@ -59,6 +53,18 @@ urlOpenNMT = ""
 urlNMTWizard = ""
 urlModernMT = ""
 
+if getattr(sys, 'frozen', False):
+    BASE_DIR = os.path.dirname(os.path.abspath(sys.executable))
+else:
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+sys.path.append(os.path.join(BASE_DIR, 'src'))
+
+try:
+    from MTUOC_misc import get_IP_info
+except ImportError:
+    def get_IP_info():
+        return "127.0.0.1"
 
 def get_local_IP():
     try:
@@ -307,7 +313,7 @@ class MainWindow(QMainWindow):
 if len(sys.argv) > 1:
     configfile = sys.argv[1]
 else:
-    configfile = "config-server.yaml"
+    configfile = os.path.join(BASE_DIR, "config-server.yaml")
 
 server_Port = "8000"
 server_IP = get_IP_info()

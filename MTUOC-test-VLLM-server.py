@@ -26,6 +26,12 @@ try:
 except ImportError:
     OpenAI = None
 
+if getattr(sys, 'frozen', False):
+    BASE_DIR = os.path.dirname(os.path.abspath(sys.executable))
+else:
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+sys.path.append(os.path.join(BASE_DIR, 'src'))
 
 def safe_int(val, default=None):
     """Safely converts a value to int if possible."""
@@ -317,7 +323,8 @@ class MainWindow(QMainWindow):
 
 
 if __name__ == "__main__":
-    initial_yaml = sys.argv[1] if len(sys.argv) > 1 else "configVllmTranslator.yaml"
+    
+    initial_yaml = sys.argv[1] if len(sys.argv) > 1 else os.path.join(BASE_DIR, "configVllmTranslator.yaml")
 
     app = QApplication(sys.argv)
     window = MainWindow(initial_yaml)

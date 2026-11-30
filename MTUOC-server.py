@@ -32,9 +32,17 @@ import stat
 import shutil
 import importlib.util
 
-sys.path.append(os.path.join(os.path.dirname(__file__), 'src'))
+
+if getattr(sys, 'frozen', False):
+    BASE_DIR = os.path.dirname(os.path.abspath(sys.executable))
+else:
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+sys.path.append(os.path.join(BASE_DIR, 'src'))
+
 from MTUOC_misc import get_IP_info
 from MTUOC_misc import printLOG
+
 
 # --- FUNCIÓ AUXILIAR PER CARREGAR TOKENITZADORS DINÀMICAMENT ---
 # 2. Auxiliary function to dynamically load any MTUOC-compliant tokenizer script

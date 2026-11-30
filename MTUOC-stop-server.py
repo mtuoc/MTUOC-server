@@ -19,6 +19,13 @@ import os
 import platform
 import yaml
 
+if getattr(sys, 'frozen', False):
+    BASE_DIR = os.path.dirname(os.path.abspath(sys.executable))
+else:
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+sys.path.append(os.path.join(BASE_DIR, 'src'))
+
 # --- FIX COMPATIBILITAT DE CONSOLA PER A WINDOWS LEGACY (TEXT PUR) ---
 if sys.platform.startswith('win'):
     sys.stdout = open(sys.stdout.fileno(), mode='w', encoding='utf-8', buffering=1, errors='replace')

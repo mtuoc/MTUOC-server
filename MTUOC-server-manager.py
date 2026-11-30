@@ -31,7 +31,15 @@ from PyQt6.QtWidgets import (
 )
 from PyQt6.QtCore import Qt, QThread, pyqtSignal
 
-sys.path.append(os.path.join(os.path.dirname(__file__), 'src'))
+
+if getattr(sys, 'frozen', False):
+    BASE_DIR = os.path.dirname(os.path.abspath(sys.executable))
+else:
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+sys.path.append(os.path.join(BASE_DIR, 'src'))
+
+
 
 # Import the download logic directly from MTUOC-downloader.py
 try:
@@ -45,7 +53,6 @@ except ImportError:
         RecipeDownloader = MTUOC_downloader.RecipeDownloader
     except Exception:
         pass
-
 
 class TranslationThread(QThread):
     """Fil secundari de seguretat per a la petició de traducció."""
@@ -158,8 +165,11 @@ class MTUOCManagerApp(QMainWindow):
         self.setWindowTitle("MTUOC-server Manager")
         self.resize(1200, 800)
 
-        # Determinar el directori base absolut
-        self.base_dir = os.path.dirname(os.path.abspath(__file__)) if __file__ in locals() else os.getcwd()
+        # Determinar el directori base absolut (compatible amb PyInstaller i execució directa)
+        if getattr(sys, 'frozen', False):
+            self.base_dir = os.path.dirname(os.path.abspath(sys.executable))
+        else:
+            self.base_dir = os.path.dirname(os.path.abspath(__file__))
 
         self.process = None
         self.config_files = []
