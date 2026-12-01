@@ -34,10 +34,12 @@ from PyQt6.QtCore import Qt, QThread, pyqtSignal
 
 if getattr(sys, 'frozen', False):
     BASE_DIR = os.path.dirname(os.path.abspath(sys.executable))
+    INTERNAL_DIR = getattr(sys, '_MEIPASS', BASE_DIR)
 else:
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    INTERNAL_DIR = BASE_DIR
 
-sys.path.append(os.path.join(BASE_DIR, 'src'))
+sys.path.append(os.path.join(INTERNAL_DIR, 'src'))
 
 
 
