@@ -135,12 +135,15 @@ class RecipeDownloadThread(QThread):
         try:
             env_unbuffered = os.environ.copy()
             env_unbuffered["PYTHONUNBUFFERED"] = "1"
+            env_unbuffered["PYTHONIOENCODING"] = "utf-8"
 
             process_dl = subprocess.Popen(
                 self.cmd,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT,
                 text=True,
+                encoding="utf-8",
+                errors="replace",
                 bufsize=1,
                 cwd=self.base_dir,
                 env=env_unbuffered
